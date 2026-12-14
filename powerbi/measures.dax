@@ -1,0 +1,52 @@
+// DAX Measures for Employee Attrition Analysis
+// Model table: vw_employee_detail (exported from Oracle view vw_employee_detail)
+
+// Total headcount of employees in the current filter context
+Total Employees =
+COUNTROWS ( vw_employee_detail )
+// Format string: #,##0
+
+// Number of employees who left the company (attrition_flag = 1)
+Attrition Count =
+SUM ( vw_employee_detail[attrition_flag] )
+// Format string: #,##0
+
+// Percentage of employees who left relative to total employees in context
+Attrition Rate % =
+DIVIDE ( [Attrition Count], [Total Employees], 0 )
+// Format string: 0.00%
+
+// Average monthly salary across employees in the current filter context
+Avg Monthly Income =
+AVERAGE ( vw_employee_detail[monthly_income] )
+// Format string: $#,##0.00
+
+// Average company tenure in years across employees in the current filter context
+Avg Years At Company =
+AVERAGE ( vw_employee_detail[years_at_company] )
+// Format string: 0.00
+
+// Percentage of employees working overtime (overtime_flag = 1)
+Overtime Share % =
+DIVIDE (
+    SUM ( vw_employee_detail[overtime_flag] ),
+    [Total Employees],
+    0
+)
+// Format string: 0.00%
+
+// Average job satisfaction rating on the 1-4 scale
+Avg Job Satisfaction =
+AVERAGE ( vw_employee_detail[job_satisfaction] )
+// Format string: 0.00
+
+// Difference between the current segment's attrition rate and the overall company rate in percentage points
+Attrition Rate vs Company Average =
+VAR CompanyRate =
+    CALCULATE (
+        [Attrition Rate %],
+        ALL ( vw_employee_detail )
+    )
+RETURN
+    ( [Attrition Rate %] - CompanyRate ) * 100
+// Format string: +0.00" pp";-0.00" pp";0.00" pp"

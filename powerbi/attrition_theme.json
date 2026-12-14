@@ -1,0 +1,75 @@
+{
+  "name": "Employee Attrition Theme",
+  "dataColors": [
+    "#D1495B",
+    "#4A5568",
+    "#718096",
+    "#A0AEC0",
+    "#CBD5E0",
+    "#2D3748",
+    "#E2E8F0",
+    "#1A202C"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1A202C",
+  "tableAccent": "#D1495B",
+  "good": "#4A5568",
+  "neutral": "#A0AEC0",
+  "bad": "#D1495B",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 13,
+      "color": "#1A202C"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#2D3748"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#4A5568"
+    },
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 24,
+      "color": "#1A202C"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E2E8F0" } },
+            "radius": 6
+          }
+        ],
+        "visualHeader": [
+          {
+            "foreground": { "solid": { "color": "#4A5568" } }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#F7FAFC" } },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

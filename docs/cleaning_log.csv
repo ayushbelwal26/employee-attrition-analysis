@@ -1,0 +1,7 @@
+check,rows_affected,action_taken
+drop_constant_columns,1470,"Dropped constant columns: employee_count, over18, standard_hours"
+duplicate_employee_number,0,No duplicates found
+non_positive_monthly_income,0,All monthly_income values > 0
+impossible_age_outside_18_65,0,All ages within 18-65
+years_at_company_gt_total_working_years,0,No tenure inconsistencies found
+unexpected_category_values,0,All categorical values matched expected sets after stripping whitespace

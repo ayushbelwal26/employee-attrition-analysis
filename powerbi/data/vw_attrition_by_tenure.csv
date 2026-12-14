@@ -1,0 +1,5 @@
+tenure_band,min_years,total_employees,attrition_count,attrition_rate_pct
+6-10,6,448,55,12.28
+11+,11,246,20,8.13
+0-2,0,342,102,29.82
+3-5,3,434,60,13.82
